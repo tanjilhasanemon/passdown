@@ -89,7 +89,7 @@ PassDown is a full-stack university course material archive and peer resource-sh
 | GitHub Repository (`main`) | https://github.com/tanjilhasanemon/passdown |
 | Vercel Live Frontend | https://passdown-weld.vercel.app/ |
 | Vercel FastAPI Base URL | https://www.google.com/search?q=https://passdown-weld.vercel.app/api/v1 |
-| Interactive OpenAPI / Swagger Docs | https://www.google.com/search?q=https://passdown-weld.vercel.app/api/docs |
+| Interactive OpenAPI / Swagger Docs | https://passdown-weld.vercel.app/api/docs |
 | Video Demo (5–8 min voiced) | https://youtu.be/rJQDaDMflfY |
 
 ---
@@ -399,12 +399,12 @@ erDiagram
 
 | Table | Primary / Foreign Keys | Key Columns & Constraints |
 | :--- | :--- | :--- |
-| `app_user` | PK `id` | `name`, `email` (`UNIQUE`, `INDEX`), `password_hash` (Argon2id+pepper), `role` (`student`\|`admin`), `is_active`, `ban_reason`, `failed_login_attempts`, `locked_until` |
+| `app_user` | PK `id` | `name`, `email` (`UNIQUE`, `INDEX`), `password_hash` (Argon2id+pepper), `role` (`student`\|`admin`), `is_active`, `ban_reason`, `failed_attempts`, `locked_until` |
 | `user_session` | PK `id`; FK `user_id` → `app_user` | `token_hash` (`UNIQUE` SHA-256), `ip_address`, `browser`, `created_at`, `last_used_at`, `expires_at`, `revoked_at` |
 | `study_group` | PK `id`; FK `owner_id` → `app_user` | `name`, `description`, `course_code`, `created_at`, `updated_at` |
 | `study_group_member` | PK `id`; FK `group_id`, `user_id` | `UNIQUE(group_id, user_id)`, `can_create`, `can_edit`, `can_assign`, `added_at` |
 | `study_group_resource` | PK `id`; FK `group_id`, `created_by_id`, `assigned_to_id` | `title`, `url`, `resource_type`, `notes`, `status` (`open`\|`done`), `created_at`, `updated_at` |
-| `audit_log` | PK `id`; FK `user_id` (nullable) | `user_email`, `action` (`INDEX`), `details`, `ip_address`, `browser`, `created_at` (UTC `INDEX`) |
+| `audit_log` | PK `id`; FK `user_id` (nullable) | `user_email`, `action` (`INDEX`), `details`, `ip_address`, `user_agent`, `created_at` (UTC `INDEX`) |
 | `course` / `core_material` | PK `id`; FK `course_id` | `code` (`UNIQUE`), `title`, `department`, `semester_offered`; validated `http/https` material URL |
 | `contribution` / `request` | PK `id`; FK `course_id`, `author_id` | `title`, `url`, `type`, `status` (`pending`\|`approved`\|`rejected` or `open`\|`fulfilled`), `author_name` |
 
